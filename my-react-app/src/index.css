@@ -1,0 +1,59 @@
+/* Browser ki default spacing hata rahe hain. */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Poore application ka basic font set kar rahe hain. */
+body {
+    font-family: Arial, sans-serif;
+}
+
+/* Sidebar aur main content ko side-by-side rakh rahe hain. */
+.dashboard-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar ki width aur background set kar rahe hain. */
+.sidebar {
+    width: 220px;
+    background: #1f2937;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* Sidebar ke links ka text aur decoration set kar rahe hain. */
+.sidebar a {
+    color: white;
+    text-decoration: none;
+}
+
+/* Current active page ke link ko highlight kar rahe hain. */
+.sidebar a.active {
+    color: #60a5fa;
+    font-weight: bold;
+}
+
+/* Main content ko available remaining space de rahe hain. */
+.main-content {
+    flex: 1;
+    padding: 24px;
+}
+
+/* Header ke items ko ek line mein arrange kar rahe hain. */
+.main-content header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+/* Logout button ko basic styling de rahe hain. */
+.main-content button {
+    padding: 8px 16px;
+    cursor: pointer;
+}
