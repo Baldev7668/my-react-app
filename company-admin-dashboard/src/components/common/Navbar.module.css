@@ -1,0 +1,71 @@
+/* Navbar ka main section */
+.navbar {
+  height: 80px;
+  background-color: white;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 0 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Navbar heading */
+.navbar h2 {
+  font-size: 20px;
+  color: #1e293b;
+}
+
+/* Welcome message */
+.navbar p {
+  font-size: 12px;
+  color: #64748b;
+  margin-top: 5px;
+}
+
+/* Right side ke elements */
+.rightSection {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+/* Notification button */
+.notification {
+  width: 38px;
+  height: 38px;
+  border: 1px solid #e2e8f0;
+  background-color: white;
+  border-radius: 8px;
+  font-size: 18px;
+}
+
+/* Admin profile */
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Profile avatar */
+.avatar {
+  width: 38px;
+  height: 38px;
+  background-color: #dbeafe;
+  color: #1d4ed8;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+/* Profile name */
+.profile h4 {
+  font-size: 13px;
+}
+
+/* Profile role */
+.profile p {
+  font-size: 11px;
+}

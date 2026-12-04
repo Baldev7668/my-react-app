@@ -1,0 +1,306 @@
+/* Users page ki main wrapper */
+.usersPage {
+  width: 100%;
+}
+
+/* Heading aur Add User button ko ek line mein rakhna */
+.pageHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.pageHeader h1 {
+  font-size: 26px;
+  margin-bottom: 8px;
+}
+
+.pageHeader p {
+  color: #64748b;
+  font-size: 14px;
+}
+
+/* Add User button */
+.addButton {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 11px 18px;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+/* Statistics cards ko grid mein arrange karna */
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+/* Har statistics card ka design */
+.statCard {
+  background: white;
+  padding: 22px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+}
+
+.statCard p {
+  color: #64748b;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.statCard h2 {
+  font-size: 27px;
+}
+
+/* Table ka outer container */
+.tableContainer {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+/* Table heading aur search box */
+.tableHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  gap: 15px;
+}
+
+.tableHeader h2 {
+  font-size: 18px;
+}
+
+/* Search input */
+.searchInput {
+  width: 280px;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  outline: none;
+  font-size: 14px;
+}
+
+/* Input par click karne par border ka color */
+.searchInput:focus {
+  border-color: #2563eb;
+}
+
+/* Table ko small screen par horizontal scroll dena */
+.tableWrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+/* Main table */
+.usersTable {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+/* Table heading */
+.usersTable th {
+  background: #f8fafc;
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 15px 20px;
+}
+
+/* Table ke data cells */
+.usersTable td {
+  padding: 16px 20px;
+  border-top: 1px solid #e2e8f0;
+  font-size: 14px;
+}
+
+/* Active status */
+.active {
+  background: #dcfce7;
+  color: #15803d;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+/* Inactive status */
+.inactive {
+  background: #fee2e2;
+  color: #b91c1c;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+/* View button */
+.actionButton {
+  background: #eff6ff;
+  color: #2563eb;
+  border: none;
+  padding: 7px 12px;
+  border-radius: 5px;
+}
+
+/* Search result empty hone par */
+.noResults {
+  text-align: center;
+  color: #64748b;
+}
+
+/* Tablet screen */
+@media (max-width: 768px) {
+  .statsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .pageHeader {
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .tableHeader {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .searchInput {
+    width: 100%;
+  }
+}
+
+/* Mobile screen */
+@media (max-width: 480px) {
+  .statsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .pageHeader h1 {
+    font-size: 21px;
+  }
+}
+
+
+/* Modal ke peeche dark background */
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+
+  /* Modal ko screen ke center mein rakhna */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 20px;
+  z-index: 1000;
+}
+
+/* Modal ka white box */
+.modal {
+  width: 100%;
+  max-width: 450px;
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+}
+
+/* Modal heading aur close button */
+.modalHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.modalHeader h2 {
+  font-size: 20px;
+}
+
+/* Close button */
+.closeButton {
+  border: none;
+  background: transparent;
+  font-size: 28px;
+  color: #64748b;
+}
+
+/* Form ke individual fields */
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.formGroup label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.formGroup input,
+.formGroup select {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 14px;
+  outline: none;
+}
+
+.formGroup input:focus,
+.formGroup select:focus {
+  border-color: #2563eb;
+}
+
+/* Form ke bottom buttons */
+.modalActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+/* Cancel button */
+.cancelButton {
+  background: white;
+  border: 1px solid #cbd5e1;
+  padding: 10px 16px;
+  border-radius: 6px;
+}
+
+/* Save button */
+.saveButton {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+}
+
+
+/* Edit button */
+.editButton {
+  background: #eff6ff;
+  color: #2563eb;
+  border: none;
+  padding: 7px 12px;
+  border-radius: 5px;
+  margin-right: 8px;
+}
+
+/* Delete button */
+.deleteButton {
+  background: #fee2e2;
+  color: #dc2626;
+  border: none;
+  padding: 7px 12px;
+  border-radius: 5px;
+}

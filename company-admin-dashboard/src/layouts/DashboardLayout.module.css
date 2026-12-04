@@ -1,0 +1,43 @@
+/* Puri screen ka layout */
+.layout {
+  display: flex; /* Sidebar aur main area side-by-side */
+  min-height: 100vh; /* Screen ki minimum full height */
+}
+
+/* Sidebar ke right side ka area */
+.mainArea {
+  flex: 1; /* Sidebar ke baad bachi hui width lega */
+  min-width: 0; /* Content overflow ko control karne mein help */
+  display: flex;
+  flex-direction: column;
+}
+
+/* Main page ka content area */
+.content {
+  flex: 1; /* Available vertical space lega */
+  padding: 30px;
+  background-color: #f8fafc;
+}
+
+/* Content heading */
+.content h1 {
+  font-size: 24px;
+  color: #1e293b;
+  margin-bottom: 10px;
+}
+
+/* Content paragraph */
+.content p {
+  color: #64748b;
+}
+
+/* Mobile screen ke liye responsive styling */
+@media (max-width: 768px) {
+  .layout {
+    flex-direction: column; /* Mobile par layout vertical ho jayega */
+  }
+
+  .content {
+    padding: 18px; /* Mobile par kam spacing */
+  }
+}

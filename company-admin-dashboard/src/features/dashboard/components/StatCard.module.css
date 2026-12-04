@@ -1,0 +1,70 @@
+/* Card ka outer design */
+.card {
+  background-color: white;
+  padding: 22px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.03);
+}
+
+/* Card ke top ka layout */
+.cardTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Card ka title */
+.title {
+  color: #64748b;
+  font-size: 14px;
+}
+
+/* Icon ka common design */
+.icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+}
+
+/* Blue icon background */
+.blue {
+  background-color: #dbeafe;
+  color: #2563eb;
+}
+
+/* Green icon background */
+.green {
+  background-color: #dcfce7;
+  color: #16a34a;
+}
+
+/* Purple icon background */
+.purple {
+  background-color: #f3e8ff;
+  color: #9333ea;
+}
+
+/* Orange icon background */
+.orange {
+  background-color: #ffedd5;
+  color: #ea580c;
+}
+
+/* Card ki main value */
+.value {
+  margin-top: 18px;
+  font-size: 28px;
+  color: #1e293b;
+}
+
+/* Card ka growth/status text */
+.change {
+  margin-top: 8px;
+  color: #16a34a;
+  font-size: 12px;
+}
