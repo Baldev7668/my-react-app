@@ -55,6 +55,8 @@ function Users() {
   // Check karega ki hum naya user add kar rahe hain ya existing user edit
   const [editingUserId, setEditingUserId] = useState(null);
 
+  const [errors, setErrors] = useState({});
+
   // Form ka data ek object mein store hoga
   const [formData, setFormData] = useState({
     name: "",
@@ -90,11 +92,47 @@ function Users() {
     }));
   };
 
+  // Form ki saari fields validate karne ke liye
+const validateForm = () => {
+  const newErrors = {};
+
+  // Name validation
+  if (!formData.name.trim()) {
+    newErrors.name = "Full name is required";
+  } else if (formData.name.trim().length < 3) {
+    newErrors.name = "Name must be at least 3 characters";
+  }
+
+  // Email validation
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  if (!formData.email.trim()) {
+    newErrors.email = "Email address is required";
+  } else if (!emailPattern.test(formData.email.trim())) {
+    newErrors.email = "Please enter a valid email address";
+  }
+
+  // Role validation
+  if (!formData.role) {
+    newErrors.role = "Please select a role";
+  }
+
+  // Errors ko state mein save karo
+  setErrors(newErrors);
+
+  // Agar koi error nahi hai to true return hoga
+  return Object.keys(newErrors).length === 0;
+};
   
  // Form submit hone par user add ya update karna
 const handleSubmit = (event) => {
   // Browser ka default page reload rokna
   event.preventDefault();
+
+  // Pehle form validate karo
+if (!validateForm()) {
+  return;
+}
 
   // Form ka data prepare karna
   const userData = {
@@ -316,49 +354,72 @@ const handleDelete = (userId) => {
   title={editingUserId !== null ? "Edit User" : "Add New User"}
 >
   {/* User form */}
-  <form onSubmit={handleSubmit}>
+  <form onSubmit={handleSubmit} noValidate>
 
     {/* Full Name */}
     <div className={styles.formGroup}>
       <label>Full Name</label>
 
-      <input
-        type="text"
-        name="name"
-        placeholder="Enter full name"
-        value={formData.name}
-        onChange={handleInputChange}
-        required
-      />
+    <input
+    type="text"
+    name="name"
+    placeholder="Enter full name"
+    value={formData.name}
+    onChange={(e) => {
+      handleInputChange(e);
+      setErrors((prev) => ({ ...prev, name: "" }));
+    }}
+    className={errors.name ? styles.inputError : ""}
+  />
+
+  {errors.name && (
+    <p className={styles.errorText}>{errors.name}</p>
+  )}
     </div>
 
     {/* Email Address */}
     <div className={styles.formGroup}>
       <label>Email Address</label>
+  <input
+    type="email"
+    name="email"
+    placeholder="Enter email address"
+    value={formData.email}
+    onChange={(e) => {
+      handleInputChange(e);
+      setErrors((prev) => ({ ...prev, email: "" }));
+    }}
+    className={errors.email ? styles.inputError : ""}
+  />
 
-      <input
-        type="email"
-        name="email"
-        placeholder="Enter email address"
-        value={formData.email}
-        onChange={handleInputChange}
-        required
-      />
+  {errors.email && (
+    <p className={styles.errorText}>{errors.email}</p>
+  )}
     </div>
+
 
     {/* Role */}
     <div className={styles.formGroup}>
       <label>Role</label>
 
-      <select
-        name="role"
-        value={formData.role}
-        onChange={handleInputChange}
-      >
-        <option value="Admin">Admin</option>
-        <option value="Manager">Manager</option>
-        <option value="Employee">Employee</option>
-      </select>
+  <select
+    name="role"
+    value={formData.role}
+    onChange={(e) => {
+      handleInputChange(e);
+      setErrors((prev) => ({ ...prev, role: "" }));
+    }}
+    className={errors.role ? styles.inputError : ""}
+  >
+    <option value="">Select Role</option>
+    <option value="Admin">Admin</option>
+    <option value="Manager">Manager</option>
+    <option value="Employee">Employee</option>
+  </select>
+
+  {errors.role && (
+    <p className={styles.errorText}>{errors.role}</p>
+  )}
     </div>
 
     {/* Form buttons */}
