@@ -203,3 +203,120 @@
     font-size: 21px;
   }
 }
+
+
+/* --------------------------------
+   POPUP / MODAL DESIGN
+-------------------------------- */
+
+/* 1. Puri screen cover karne wali overlay */
+.modalOverlay {
+  position: fixed;
+
+  /* Screen ke chaaron taraf overlay cover karega */
+  inset: 0;
+
+  /* Background ko dark karega */
+  background: rgba(15, 23, 42, 0.55);
+
+  /* Peeche ke page ko blur karega */
+  backdrop-filter: blur(4px);
+
+  /* Popup ko screen ke center mein laana */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  /* Popup screen ke edges se chipke nahi */
+  padding: 20px;
+
+  /* Baaki page elements ke upar overlay */
+  z-index: 1000;
+}
+
+/* 2. Popup ka actual white container */
+.modal {
+  background: white;
+  width: 100%;
+  max-width: 500px;
+  padding: 25px;
+  border-radius: 12px;
+
+  /* Popup ke andar content bahut bada ho to scroll */
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+/* 3. Popup heading aur cross button */
+.modalHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.modalHeader h2 {
+  font-size: 20px;
+}
+
+/* Cross button */
+.closeButton {
+  background: transparent;
+  border: none;
+  font-size: 28px;
+  color: #64748b;
+  cursor: pointer;
+}
+
+/* 4. Document details ka section */
+.documentDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Har detail ki ek row */
+.detailRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 14px;
+}
+
+/* Detail ka label */
+.detailRow > span:first-child {
+  color: #64748b;
+}
+
+/* 5. Popup ka bottom section */
+.modalFooter {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 25px;
+}
+
+/* Close button ka design */
+.closeModalButton {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* Mobile screen par popup */
+@media (max-width: 480px) {
+  .modal {
+    padding: 18px;
+  }
+
+  .detailRow {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 6px;
+  }
+}

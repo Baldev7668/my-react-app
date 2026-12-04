@@ -64,6 +64,12 @@ function Documents() {
   // Selected status filter
   const [selectedStatus, setSelectedStatus] = useState("All");
 
+  // Ye decide karega ki popup open hai ya close
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  // Ismein us document ka data store hoga jise hum dekhna chahte hain
+  const [selectedDocument, setSelectedDocument] = useState(null);
+
   // Total approved documents count
   const approvedCount = documents.filter(
     (doc) => doc.status === "Approved"
@@ -107,6 +113,24 @@ function Documents() {
 
     return styles.rejected;
   };
+
+  // Selected document ka popup open karne ke liye
+const handleView = (document) => {
+  // Click kiye gaye document ka data store karna
+  setSelectedDocument(document);
+
+  // Popup open karna
+  setIsModalOpen(true);
+};
+
+// Popup close karne ke liye
+const handleCloseModal = () => {
+  // Popup hide karna
+  setIsModalOpen(false);
+
+  // Selected document ka data clear karna
+  setSelectedDocument(null);
+};
 
   return (
     <div className={styles.documentsPage}>
@@ -200,8 +224,16 @@ function Documents() {
                   </td>
 
                   <td>
-                    <button className={styles.viewButton}>
+                    {/* <button className={styles.viewButton}>
                       View
+                    </button> */}
+
+                    {/* Is button par click karne se selected document ka popup open hoga */}
+                    <button
+                      className={styles.viewButton}
+                      onClick={() => handleView(doc)}
+                    >
+                        View
                     </button>
                   </td>
                 </tr>
@@ -219,6 +251,73 @@ function Documents() {
           </table>
         </div>
       </div>
+      {/* Popup tabhi render hoga jab isModalOpen true hoga */}
+{isModalOpen && selectedDocument && (
+  <div className={styles.modalOverlay}>
+
+    {/* Popup ka main white box */}
+    <div className={styles.modal}>
+
+      {/* Popup heading aur close button */}
+      <div className={styles.modalHeader}>
+        <h2>Document Details</h2>
+
+        <button
+          type="button"
+          className={styles.closeButton}
+          onClick={handleCloseModal}
+        >
+          ×
+        </button>
+      </div>
+
+      {/* Selected document ki details */}
+      <div className={styles.documentDetails}>
+
+        <div className={styles.detailRow}>
+          <span>Document Name</span>
+          <strong>{selectedDocument.name}</strong>
+        </div>
+
+        <div className={styles.detailRow}>
+          <span>Document Type</span>
+          <strong>{selectedDocument.type}</strong>
+        </div>
+
+        <div className={styles.detailRow}>
+          <span>Uploaded By</span>
+          <strong>{selectedDocument.uploadedBy}</strong>
+        </div>
+
+        <div className={styles.detailRow}>
+          <span>Upload Date</span>
+          <strong>{selectedDocument.date}</strong>
+        </div>
+
+        <div className={styles.detailRow}>
+          <span>Status</span>
+
+          <span className={getStatusClass(selectedDocument.status)}>
+            {selectedDocument.status}
+          </span>
+        </div>
+
+      </div>
+
+      {/* Popup ka bottom section */}
+      <div className={styles.modalFooter}>
+        <button
+          type="button"
+          className={styles.closeModalButton}
+          onClick={handleCloseModal}
+        >
+          Close
+        </button>
+      </div>
+
+    </div>
+  </div>
+)}
     </div>
   );
 }
