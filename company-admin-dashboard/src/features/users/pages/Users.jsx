@@ -1,6 +1,7 @@
 
 import { useState } from "react";
 import styles from "./Users.module.css";
+import Modal from "../../../components/ui/Modal";
 
 // Abhi ke dummy users
 const initialUsers = [
@@ -309,82 +310,77 @@ const handleDelete = (userId) => {
       </div>
 
       {/* Modal sirf tab dikhega jab isModalOpen true hoga */}
-      {isModalOpen && (
-        <div className={styles.modalOverlay}>
-          <div className={styles.modal}>
-            <div className={styles.modalHeader}>
-              <h2>
-                    {editingUserId !== null ? "Edit User" : "Add New User"}
-              </h2>
+     <Modal
+  isOpen={isModalOpen}
+  onClose={closeModal}
+  title={editingUserId !== null ? "Edit User" : "Add New User"}
+>
+  {/* User form */}
+  <form onSubmit={handleSubmit}>
 
-              <button
-                className={styles.closeButton}
-                onClick={closeModal}
-                type="button"
-              >
-                ×
-              </button>
-            </div>
+    {/* Full Name */}
+    <div className={styles.formGroup}>
+      <label>Full Name</label>
 
-            {/* User form */}
-            <form onSubmit={handleSubmit}>
-              <div className={styles.formGroup}>
-                <label>Full Name</label>
+      <input
+        type="text"
+        name="name"
+        placeholder="Enter full name"
+        value={formData.name}
+        onChange={handleInputChange}
+        required
+      />
+    </div>
 
-                <input
-                  type="text"
-                  name="name"
-                  placeholder="Enter full name"
-                  value={formData.name}
-                  onChange={handleInputChange}
-                  required
-                />
-              </div>
+    {/* Email Address */}
+    <div className={styles.formGroup}>
+      <label>Email Address</label>
 
-              <div className={styles.formGroup}>
-                <label>Email Address</label>
+      <input
+        type="email"
+        name="email"
+        placeholder="Enter email address"
+        value={formData.email}
+        onChange={handleInputChange}
+        required
+      />
+    </div>
 
-                <input
-                  type="email"
-                  name="email"
-                  placeholder="Enter email address"
-                  value={formData.email}
-                  onChange={handleInputChange}
-                  required
-                />
-              </div>
+    {/* Role */}
+    <div className={styles.formGroup}>
+      <label>Role</label>
 
-              <div className={styles.formGroup}>
-                <label>Role</label>
+      <select
+        name="role"
+        value={formData.role}
+        onChange={handleInputChange}
+      >
+        <option value="Admin">Admin</option>
+        <option value="Manager">Manager</option>
+        <option value="Employee">Employee</option>
+      </select>
+    </div>
 
-                <select
-                  name="role"
-                  value={formData.role}
-                  onChange={handleInputChange}
-                >
-                  <option value="Admin">Admin</option>
-                  <option value="Manager">Manager</option>
-                  <option value="Employee">Employee</option>
-                </select>
-              </div>
+    {/* Form buttons */}
+    <div className={styles.modalActions}>
+      <button
+        type="button"
+        className={styles.cancelButton}
+        onClick={closeModal}
+      >
+        Cancel
+      </button>
 
-              <div className={styles.modalActions}>
-                <button
-                  type="button"
-                  className={styles.cancelButton}
-                  onClick={closeModal}
-                >
-                  Cancel
-                </button>
+      <button
+        type="submit"
+        className={styles.saveButton}
+      >
+        {editingUserId !== null ? "Update User" : "Save User"}
+      </button>
+    </div>
 
-                <button type="submit" className={styles.saveButton}>
-                    {editingUserId !== null ? "Update User" : "Save User"}
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
+  </form>
+</Modal>
     </div>
   );
 }

@@ -187,52 +187,6 @@
   }
 }
 
-
-/* Modal ke peeche dark background */
-.modalOverlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(15, 23, 42, 0.55);
-  /* backdrop-filter: blur(4px);  for backgound blur effect
-
-  /* Modal ko screen ke center mein rakhna */
-  display: flex;
-  justify-content: center;
-  align-items: center;
-
-  padding: 20px;
-  z-index: 1000;
-}
-
-/* Modal ka white box */
-.modal {
-  width: 100%;
-  max-width: 450px;
-  background: white;
-  padding: 25px;
-  border-radius: 12px;
-}
-
-/* Modal heading aur close button */
-.modalHeader {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 25px;
-}
-
-.modalHeader h2 {
-  font-size: 20px;
-}
-
-/* Close button */
-.closeButton {
-  border: none;
-  background: transparent;
-  font-size: 28px;
-  color: #64748b;
-}
-
 /* Form ke individual fields */
 .formGroup {
   display: flex;

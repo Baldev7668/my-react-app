@@ -1,6 +1,7 @@
 
 import { useState } from "react";
 import styles from "./Documents.module.css";
+import Modal from "../../../components/ui/Modal";
 
 // Abhi documents ka sample data use kar rahe hain
 const initialDocuments = [
@@ -252,72 +253,42 @@ const handleCloseModal = () => {
         </div>
       </div>
       {/* Popup tabhi render hoga jab isModalOpen true hoga */}
-{isModalOpen && selectedDocument && (
-  <div className={styles.modalOverlay}>
+<Modal
+  isOpen={isModalOpen}
+  onClose={handleCloseModal}
+  title="Document Details"
+>
+  {selectedDocument && (
+    <div className={styles.documentDetails}>
 
-    {/* Popup ka main white box */}
-    <div className={styles.modal}>
+      {/* Document ka naam */}
+      <p>
+        <strong>Name:</strong> {selectedDocument.name}
+      </p>
 
-      {/* Popup heading aur close button */}
-      <div className={styles.modalHeader}>
-        <h2>Document Details</h2>
+      {/* Document ka type */}
+      <p>
+        <strong>Type:</strong> {selectedDocument.type}
+      </p>
 
-        <button
-          type="button"
-          className={styles.closeButton}
-          onClick={handleCloseModal}
-        >
-          ×
-        </button>
-      </div>
+      {/* Kisne upload kiya */}
+      <p>
+        <strong>Uploaded By:</strong> {selectedDocument.uploadedBy}
+      </p>
 
-      {/* Selected document ki details */}
-      <div className={styles.documentDetails}>
+      {/* Upload date */}
+      <p>
+        <strong>Date:</strong> {selectedDocument.date}
+      </p>
 
-        <div className={styles.detailRow}>
-          <span>Document Name</span>
-          <strong>{selectedDocument.name}</strong>
-        </div>
-
-        <div className={styles.detailRow}>
-          <span>Document Type</span>
-          <strong>{selectedDocument.type}</strong>
-        </div>
-
-        <div className={styles.detailRow}>
-          <span>Uploaded By</span>
-          <strong>{selectedDocument.uploadedBy}</strong>
-        </div>
-
-        <div className={styles.detailRow}>
-          <span>Upload Date</span>
-          <strong>{selectedDocument.date}</strong>
-        </div>
-
-        <div className={styles.detailRow}>
-          <span>Status</span>
-
-          <span className={getStatusClass(selectedDocument.status)}>
-            {selectedDocument.status}
-          </span>
-        </div>
-
-      </div>
-
-      {/* Popup ka bottom section */}
-      <div className={styles.modalFooter}>
-        <button
-          type="button"
-          className={styles.closeModalButton}
-          onClick={handleCloseModal}
-        >
-          Close
-        </button>
-      </div>
+      {/* Document ka status */}
+      <p>
+        <strong>Status:</strong> {selectedDocument.status}
+      </p>
 
     </div>
-  </div>
-)}
+  )}
+</Modal>
     </div>
   );
 }
