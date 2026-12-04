@@ -1,64 +1,97 @@
 
-/* Puri screen ke upar dark overlay */
-.overlay {
+/* Background overlay */
+.modalOverlay {
   position: fixed;
   inset: 0;
-
-  background: rgba(0, 0, 0, 0.5);
-  backdrop-filter: blur(4px);
 
   display: flex;
   justify-content: center;
   align-items: center;
 
-  padding: 20px;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(4px);
+
   z-index: 1000;
 }
 
-/* Actual popup box */
+/* Actual popup */
 .modal {
-  width: 100%;
-  max-width: 550px;
+  position: relative;
 
-  max-height: 85vh;
+  width: calc(100% - 30px);
+  max-width: 450px;
+
+  min-height: 400px;
+  max-height: 90vh;
+
+  box-sizing: border-box;
   overflow-y: auto;
 
-  background: white;
+  background: #ffffff;
   border-radius: 12px;
-  padding: 24px;
+  padding: 26px;
 
-  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
 }
 
-/* Popup heading aur close button */
-.header {
+/* Popup header */
+.modalHeader {
   display: flex;
   justify-content: space-between;
   align-items: center;
 
+  padding-bottom: 16px;
   margin-bottom: 20px;
+
+  border-bottom: 1px solid #e2e8f0;
 }
 
-.header h2 {
-  font-size: 20px;
+.modalHeader h2 {
   margin: 0;
+  color: #1e293b;
+  font-size: 21px;
+  font-weight: 600;
 }
 
-/* Close button */
+/* Cross button */
 .closeButton {
-  border: none;
-  background: transparent;
+  width: 32px;
+  height: 32px;
 
-  font-size: 28px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  border: none;
+  border-radius: 6px;
+
+  background: transparent;
+  color: #64748b;
+
+  font-size: 27px;
+  line-height: 1;
+
   cursor: pointer;
-  color: #666;
 }
 
 .closeButton:hover {
-  color: #000;
+  background: #fee2e2;
+  color: #dc2626;
 }
 
-/* Popup ke andar ka content */
-.body {
+/* Popup body */
+.modalBody {
   width: 100%;
+}
+
+/* Responsive design */
+@media (max-width: 480px) {
+  .modal {
+    min-height: 350px;
+    padding: 20px;
+  }
+
+  .modalHeader h2 {
+    font-size: 18px;
+  }
 }
