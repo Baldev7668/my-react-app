@@ -1,14 +1,11 @@
 
-// Sidebar ki CSS Module import kar rahe hain
 import styles from "./Sidebar.module.css";
 
-// React Router ka NavLink import kar rahe hain
+// React Router ka NavLink import
 import { NavLink } from "react-router-dom";
 
-// Sidebar component define kar rahe hain
 function Sidebar() {
   return (
-    // Sidebar ka main container
     <aside className={styles.sidebar}>
 
       {/* Company ka logo aur naam */}
@@ -17,10 +14,9 @@ function Sidebar() {
         <h2>AdminPanel</h2>
       </div>
 
-      {/* Navigation menu ka section */}
+      {/* Navigation menu */}
       <nav className={styles.navigation}>
 
-        {/* Menu section ka heading */}
         <p className={styles.menuTitle}>MAIN MENU</p>
 
         {/* Dashboard menu link */}
@@ -39,7 +35,7 @@ function Sidebar() {
 
         {/* Users menu link */}
         <NavLink
-          to="/dashboard/users"
+          to="/users"
           className={({ isActive }) =>
             isActive
               ? `${styles.menuItem} ${styles.active}`
@@ -52,7 +48,7 @@ function Sidebar() {
 
         {/* Documents menu link */}
         <NavLink
-          to="/dashboard/documents"
+          to="/documents"
           className={({ isActive }) =>
             isActive
               ? `${styles.menuItem} ${styles.active}`
@@ -65,7 +61,7 @@ function Sidebar() {
 
         {/* Settings menu link */}
         <NavLink
-          to="/dashboard/settings"
+          to="/settings"
           className={({ isActive }) =>
             isActive
               ? `${styles.menuItem} ${styles.active}`
@@ -78,7 +74,7 @@ function Sidebar() {
 
       </nav>
 
-      {/* Sidebar ke bottom mein admin information */}
+      {/* Sidebar bottom admin information */}
       <div className={styles.sidebarFooter}>
         <div className={styles.avatar}>AD</div>
 
@@ -92,5 +88,4 @@ function Sidebar() {
   );
 }
 
-// Component ko doosri files mein use karne ke liye export
 export default Sidebar;

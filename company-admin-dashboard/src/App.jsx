@@ -1,45 +1,62 @@
-// React Router ki required functionality import kar rahe hain
-import {
-  BrowserRouter,
-  Routes,
-  Route,
-  Navigate,
-} from "react-router-dom";
 
-// Dashboard layout import kar rahe hain
+import { Routes, Route, Navigate } from "react-router-dom";
+
+// Login page import
+import Login from "./features/auth/pages/Login";
+
+// Dashboard layout import
 import DashboardLayout from "./layouts/DashboardLayout";
 
-// Saare pages import kar rahe hain
+// Protected route import
+import ProtectedRoute from "./features/auth/components/ProtectedRoute";
+
+// Dashboard pages import
 import Dashboard from "./features/dashboard/pages/Dashboard";
 import Users from "./features/users/pages/Users";
 import Documents from "./features/documents/pages/Documents";
 import Settings from "./features/settings/pages/Settings";
 
+import PublicRoute from "./features/auth/components/PublicRoute";
+
 function App() {
   return (
-    // BrowserRouter poori application mein routing enable karta hai
-    <BrowserRouter>
-      {/* Routes ke andar hum apne saare routes define karte hain */}
-      <Routes>
-        {/* Root URL open hone par Dashboard par bhej do */}
-        <Route path="/" element={<Navigate to="/dashboard" replace />} />
+    <Routes>
+      {/* Login page - bina login ke bhi accessible */}
+      {/* Public routes */}
+<Route element={<PublicRoute />}>
+  <Route path="/login" element={<Login />} />
+</Route>
 
-        {/* Ye parent route common DashboardLayout provide karega */}
-        <Route path="/dashboard" element={<DashboardLayout />}>
-          {/* /dashboard par Dashboard page dikhega */}
-          <Route index element={<Dashboard />} />
+      {/* Saare dashboard pages protected rahenge */}
+      <Route element={<ProtectedRoute />}>
 
-          {/* /dashboard/users par Users page dikhega */}
+        {/* Common layout: Sidebar + Navbar */}
+        <Route path="/" element={<DashboardLayout />}>
+
+          {/* Default URL ko Dashboard par bhejo */}
+          <Route
+            index
+            element={<Navigate to="/dashboard" replace />}
+          />
+
+          {/* Dashboard page */}
+          <Route path="dashboard" element={<Dashboard />} />
+
+          {/* Users page */}
           <Route path="users" element={<Users />} />
 
-          {/* /dashboard/documents par Documents page dikhega */}
+          {/* Documents page */}
           <Route path="documents" element={<Documents />} />
 
-          {/* /dashboard/settings par Settings page dikhega */}
+          {/* Settings page */}
           <Route path="settings" element={<Settings />} />
+
         </Route>
-      </Routes>
-    </BrowserRouter>
+      </Route>
+
+      {/* Unknown URL ko Login par bhejo */}
+      <Route path="*" element={<Navigate to="/login" replace />} />
+    </Routes>
   );
 }
 

@@ -69,3 +69,18 @@
 .profile p {
   font-size: 11px;
 }
+
+/* Logout button */
+.logoutButton {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  background: #fee2e2;
+  color: #dc2626;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.logoutButton:hover {
+  background: #fecaca;
+}

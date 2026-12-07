@@ -1,6 +1,7 @@
 // React library import kar rahe hain
 import React from "react";
 
+import { BrowserRouter } from "react-router-dom";
 // React DOM se application ko browser mein render karenge
 import ReactDOM from "react-dom/client";
 
@@ -10,11 +11,14 @@ import App from "./App";
 // Global CSS import kar rahe hain
 import "./styles/global.css";
 
+import { AuthProvider } from "./context/AuthContext";
+
 // HTML ke root element ko select karke React app render kar rahe hain
 ReactDOM.createRoot(document.getElementById("root")).render(
   // StrictMode development mein potential problems identify karne mein help karta hai
-  <React.StrictMode>
-    {/* Hamari poori application yahan render hogi */}
+<BrowserRouter>
+  <AuthProvider>
     <App />
-  </React.StrictMode>
+  </AuthProvider>
+</BrowserRouter>
 );

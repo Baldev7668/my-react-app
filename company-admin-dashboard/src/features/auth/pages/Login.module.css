@@ -1,0 +1,129 @@
+
+/* Puri login screen */
+.loginPage {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f3f4f6;
+  padding: 20px;
+}
+
+/* Login ka white card */
+.loginCard {
+  width: 100%;
+  max-width: 420px;
+  background: white;
+  padding: 35px;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* Heading section */
+.header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.header h1 {
+  margin-bottom: 8px;
+  color: #1f2937;
+  font-size: 28px;
+}
+
+.header p {
+  color: #6b7280;
+  font-size: 14px;
+}
+
+/* Har input ka group */
+.formGroup {
+  margin-bottom: 20px;
+}
+
+.formGroup label {
+  display: block;
+  margin-bottom: 8px;
+  color: #374151;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.formGroup input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 7px;
+  font-size: 14px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+/* Input select hone par border change hoga */
+.formGroup input:focus {
+  border-color: #2563eb;
+}
+
+/* Password input aur button ek line mein */
+.passwordWrapper {
+  display: flex;
+  align-items: center;
+  border: 1px solid #d1d5db;
+  border-radius: 7px;
+  overflow: hidden;
+}
+
+.passwordWrapper input {
+  border: none;
+  flex: 1;
+  min-width: 0;
+}
+
+.passwordWrapper button {
+  border: none;
+  background: white;
+  color: #2563eb;
+  cursor: pointer;
+  padding: 12px;
+}
+
+/* Login button */
+.loginButton {
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 7px;
+  background: #2563eb;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.loginButton:hover {
+  background: #1d4ed8;
+}
+
+
+/* Validation error message */
+.error {
+  color: #dc2626;
+  font-size: 12px;
+  margin-top: 6px;
+  margin-bottom: 0;
+}
+
+
+
+/* Login successful hone par green message */
+.success {
+  color: #15803d;
+  font-size: 13px;
+  margin: 12px 0;
+}
+
+/* Loading ke time button disabled dikhega */
+.loginButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
