@@ -92,7 +92,7 @@
 
 import styles from "./Modal.module.css";
 
-function Modal({ isOpen, onClose, title, children }) {
+function Modal({ isOpen, onClose, title, children,  height = "auto", maxHeight = "90vh" }) {
   // Modal band hai to render nahi hoga
   if (!isOpen) {
     return null;
@@ -102,7 +102,7 @@ function Modal({ isOpen, onClose, title, children }) {
     <div className={styles.modalOverlay}>
       
       {/* Actual popup */}
-      <div className={styles.modal}>
+      <div className={styles.modal} style={{ height, maxHeight }}>
 
         {/* Popup header */}
         <div className={styles.modalHeader}>

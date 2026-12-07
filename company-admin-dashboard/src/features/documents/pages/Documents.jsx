@@ -257,6 +257,7 @@ const handleCloseModal = () => {
   isOpen={isModalOpen}
   onClose={handleCloseModal}
   title="Document Details"
+  height="350px"
 >
   {selectedDocument && (
     <div className={styles.documentDetails}>

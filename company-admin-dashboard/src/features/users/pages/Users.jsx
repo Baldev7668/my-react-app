@@ -352,6 +352,7 @@ const handleDelete = (userId) => {
   isOpen={isModalOpen}
   onClose={closeModal}
   title={editingUserId !== null ? "Edit User" : "Add New User"}
+  height="470px"
 >
   {/* User form */}
   <form onSubmit={handleSubmit} noValidate>
