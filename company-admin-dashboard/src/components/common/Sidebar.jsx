@@ -4,7 +4,14 @@ import styles from "./Sidebar.module.css";
 // React Router ka NavLink import
 import { NavLink } from "react-router-dom";
 
+// Authentication Context import
+import { useAuth } from "../../context/AuthContext";
+
 function Sidebar() {
+
+  // AuthContext se logged-in user ki details
+  const { user } = useAuth();
+
   return (
     <aside className={styles.sidebar}>
 
@@ -74,14 +81,22 @@ function Sidebar() {
 
       </nav>
 
-      {/* Sidebar bottom admin information */}
+      {/* Sidebar bottom user information */}
       <div className={styles.sidebarFooter}>
-        <div className={styles.avatar}>AD</div>
+
+        {/* User ke naam ke first two letters */}
+        <div className={styles.avatar}>
+          {user?.name?.slice(0, 2).toUpperCase() || "AD"}
+        </div>
 
         <div>
-          <h4>Admin User</h4>
-          <p>Administrator</p>
+          {/* Actual logged-in user name */}
+          <h4>{user?.name || "Admin User"}</h4>
+
+          {/* Actual user role */}
+          <p>{user?.role || "User"}</p>
         </div>
+
       </div>
 
     </aside>
