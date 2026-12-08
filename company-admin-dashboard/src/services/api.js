@@ -38,22 +38,66 @@ api.interceptors.request.use(
 
 
 // Response Interceptor
+
 api.interceptors.response.use(
+  // API successful hone par response return karo
   (response) => {
-    // API successful hone par response return karo
     return response;
   },
 
+  // API fail hone par yahan aayenge
   (error) => {
-    // API fail hone par common error message nikalo
-    const message =
-      error.response?.data?.message ||
-      error.message ||
-      "Something went wrong";
+    const status = error.response?.status;
 
-    // Error ko calling function tak bhejo
+    let message = "Something went wrong. Please try again.";
+
+    // Server se response nahi mila
+    if (!error.response) {
+      if (error.code === "ECONNABORTED") {
+        message = "Request timeout. Please try again.";
+      } else {
+        message = "Network error. Please check your internet connection.";
+      }
+    }
+
+    // Request mein problem
+    else if (status === 400) {
+      message = "Invalid request. Please check your input.";
+    }
+
+    // Authentication fail
+    else if (status === 401) {
+      message = "Session expired. Please login again.";
+
+      // Invalid/expired token aur saved user clear karo
+      localStorage.removeItem("token");
+      localStorage.removeItem("user");
+
+      // Login page par bhejo
+      if (window.location.pathname !== "/login") {
+        window.location.assign("/login");
+      }
+    }
+
+    // Permission nahi hai
+    else if (status === 403) {
+      message = "You do not have permission to perform this action.";
+    }
+
+    // Resource nahi mila
+    else if (status === 404) {
+      message = "Requested resource was not found.";
+    }
+
+    // Backend server error
+    else if (status >= 500) {
+      message = "Server error. Please try again later.";
+    }
+
+    // Error ko meaningful message ke saath reject karo
     return Promise.reject(new Error(message));
   }
 );
+
 
 export default api;

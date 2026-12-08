@@ -2,34 +2,33 @@
 import { useState } from "react";
 import styles from "./Login.module.css";
 
-// Login service import kar rahe hain
+// Login service import
 import { loginUser } from "../../../services/authService";
 
 import { useNavigate } from "react-router-dom";
-
 import { useAuth } from "../../../context/AuthContext";
 
 function Login() {
-
-    // Page change karne ke liye navigate function
+  // Login successful hone par Dashboard par navigate karenge
   const navigate = useNavigate();
 
+  // Email aur password ki state
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
+  // Password show/hide karne ki state
   const [showPassword, setShowPassword] = useState(false);
+
+  // Form validation errors
   const [errors, setErrors] = useState({});
 
-  // Login request ka loading status
+  // Login request ki loading state
   const [isLoading, setIsLoading] = useState(false);
 
-  // Backend/service se aane wala login error
+  // Login service se aane wala general error
   const [loginError, setLoginError] = useState("");
 
-  // Successful login ka message
-  const [successMessage, setSuccessMessage] = useState("");
-
-  // Context se login function le rahe hain
+  // Context se login function
   const { login } = useAuth();
 
   // Form validation
@@ -53,44 +52,41 @@ function Login() {
     return Object.keys(newErrors).length === 0;
   };
 
-  // Login form submit
+  // Login form submit function
   const handleLogin = async (e) => {
     e.preventDefault();
 
-    // Purane messages clear karo
+    // Purane error messages clear karo
     setLoginError("");
-    setSuccessMessage("");
+    setErrors({});
 
-    // Validation fail hui toh request mat bhejo
+    // Validation fail hui toh login request nahi bhejenge
     if (!validateForm()) {
       return;
     }
 
     try {
-      // Loading start
+      // Login request start hone par loading true
       setIsLoading(true);
 
       // Login service call
       const response = await loginUser({
-        email,
+        email: email.trim(),
         password,
       });
 
-         // Context ke login function ko token aur user details do
-     login(response.token, response.user);
+      // Context mein token aur user details save karo
+      login(response.token, response.user);
 
       // Login successful hone par Dashboard par bhejo
       navigate("/dashboard");
-
-      // Successful response handle karo
-      console.log("Login Response:", response);
-
-setSuccessMessage("Login successful! Welcome " + response.user.name);
-    } catch (error) {
-      // Login fail hone par error show karo
-      setLoginError(error.message);
+    } catch (err) {
+      // Login fail hone par actual error message show karo
+      setLoginError(
+        err.message || "Login failed. Please try again."
+      );
     } finally {
-      // Request complete hone par loading band karo
+      // Success ho ya failure, loading hamesha band karo
       setIsLoading(false);
     }
   };
@@ -116,9 +112,14 @@ setSuccessMessage("Login successful! Welcome " + response.user.name);
               value={email}
               onChange={(e) => {
                 setEmail(e.target.value);
-                setErrors((prev) => ({ ...prev, email: "" }));
+
+                // Email ka purana error clear karo
+                setErrors((prev) => ({
+                  ...prev,
+                  email: "",
+                }));
+
                 setLoginError("");
-                setSuccessMessage("");
               }}
             />
 
@@ -138,9 +139,14 @@ setSuccessMessage("Login successful! Welcome " + response.user.name);
                 value={password}
                 onChange={(e) => {
                   setPassword(e.target.value);
-                  setErrors((prev) => ({ ...prev, password: "" }));
+
+                  // Password ka purana error clear karo
+                  setErrors((prev) => ({
+                    ...prev,
+                    password: "",
+                  }));
+
                   setLoginError("");
-                  setSuccessMessage("");
                 }}
               />
 
@@ -157,17 +163,12 @@ setSuccessMessage("Login successful! Welcome " + response.user.name);
             )}
           </div>
 
-          {/* Login API error */}
+          {/* Login service ka error */}
           {loginError && (
             <p className={styles.error}>{loginError}</p>
           )}
 
-          {/* Login success message */}
-          {successMessage && (
-            <p className={styles.success}>{successMessage}</p>
-          )}
-
-          {/* Submit button */}
+          {/* Login button */}
           <button
             type="submit"
             className={styles.loginButton}
