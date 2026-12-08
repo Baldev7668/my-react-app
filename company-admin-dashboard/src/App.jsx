@@ -18,6 +18,10 @@ import Settings from "./features/settings/pages/Settings";
 
 import PublicRoute from "./features/auth/components/PublicRoute";
 
+import RoleProtectedRoute from "./features/auth/components/RoleProtectedRoute";
+
+import { PERMISSIONS } from "./constants/permissions";
+
 function App() {
   return (
     <Routes>
@@ -38,18 +42,41 @@ function App() {
             index
             element={<Navigate to="/dashboard" replace />}
           />
+{/* Dashboard - Admin aur User dono */}
+<Route
+  element={
+    <RoleProtectedRoute permission={PERMISSIONS.DASHBOARD_VIEW} />
+  }
+>
+  <Route path="dashboard" element={<Dashboard />} />
+</Route>
 
-          {/* Dashboard page */}
-          <Route path="dashboard" element={<Dashboard />} />
+{/* Users - Sirf Admin */}
+<Route
+  element={
+    <RoleProtectedRoute permission={PERMISSIONS.USERS_VIEW} />
+  }
+>
+  <Route path="users" element={<Users />} />
+</Route>
 
-          {/* Users page */}
-          <Route path="users" element={<Users />} />
+{/* Documents - Admin aur User dono */}
+<Route
+  element={
+    <RoleProtectedRoute permission={PERMISSIONS.DOCUMENTS_VIEW} />
+  }
+>
+  <Route path="documents" element={<Documents />} />
+</Route>
 
-          {/* Documents page */}
-          <Route path="documents" element={<Documents />} />
-
-          {/* Settings page */}
-          <Route path="settings" element={<Settings />} />
+{/* Settings - Sirf Admin */}
+<Route
+  element={
+    <RoleProtectedRoute permission={PERMISSIONS.SETTINGS_VIEW} />
+  }
+>
+  <Route path="settings" element={<Settings />} />
+</Route>
 
         </Route>
       </Route>

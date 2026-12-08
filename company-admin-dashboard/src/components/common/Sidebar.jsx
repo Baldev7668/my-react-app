@@ -7,10 +7,49 @@ import { NavLink } from "react-router-dom";
 // Authentication Context import
 import { useAuth } from "../../context/AuthContext";
 
+
+import {
+  PERMISSIONS,
+  hasPermission,
+} from "../../constants/permissions";
+
 function Sidebar() {
 
   // AuthContext se logged-in user ki details
   const { user } = useAuth();
+
+  // Sidebar ke saare menu items aur unki required permissions
+const menuItems = [
+  {
+    label: "Dashboard",
+    path: "/dashboard",
+    icon: "▦",
+    permission: PERMISSIONS.DASHBOARD_VIEW,
+  },
+  {
+    label: "Users",
+    path: "/users",
+    icon: "♙",
+    permission: PERMISSIONS.USERS_VIEW,
+  },
+  {
+    label: "Documents",
+    path: "/documents",
+    icon: "▤",
+    permission: PERMISSIONS.DOCUMENTS_VIEW,
+  },
+  {
+    label: "Settings",
+    path: "/settings",
+    icon: "⚙",
+    permission: PERMISSIONS.SETTINGS_VIEW,
+  },
+];
+
+// Sirf wahi menu items rakho jinki permission user ke paas hai
+const visibleMenuItems = menuItems.filter((item) =>
+  hasPermission(user, item.permission)
+);
 
   return (
     <aside className={styles.sidebar}>
@@ -21,65 +60,21 @@ function Sidebar() {
         <h2>AdminPanel</h2>
       </div>
 
-      {/* Navigation menu */}
-      <nav className={styles.navigation}>
-
-        <p className={styles.menuTitle}>MAIN MENU</p>
-
-        {/* Dashboard menu link */}
-        <NavLink
-          to="/dashboard"
-          end
-          className={({ isActive }) =>
-            isActive
-              ? `${styles.menuItem} ${styles.active}`
-              : styles.menuItem
-          }
-        >
-          <span>▦</span>
-          <span>Dashboard</span>
-        </NavLink>
-
-        {/* Users menu link */}
-        <NavLink
-          to="/users"
-          className={({ isActive }) =>
-            isActive
-              ? `${styles.menuItem} ${styles.active}`
-              : styles.menuItem
-          }
-        >
-          <span>♙</span>
-          <span>Users</span>
-        </NavLink>
-
-        {/* Documents menu link */}
-        <NavLink
-          to="/documents"
-          className={({ isActive }) =>
-            isActive
-              ? `${styles.menuItem} ${styles.active}`
-              : styles.menuItem
-          }
-        >
-          <span>▤</span>
-          <span>Documents</span>
-        </NavLink>
-
-        {/* Settings menu link */}
-        <NavLink
-          to="/settings"
-          className={({ isActive }) =>
-            isActive
-              ? `${styles.menuItem} ${styles.active}`
-              : styles.menuItem
-          }
-        >
-          <span>⚙</span>
-          <span>Settings</span>
-        </NavLink>
-
-      </nav>
+    {visibleMenuItems.map((item) => (
+  <NavLink
+    key={item.path}
+    to={item.path}
+    end={item.path === "/dashboard"}
+    className={({ isActive }) =>
+      isActive
+        ? `${styles.menuItem} ${styles.active}`
+        : styles.menuItem
+    }
+  >
+    <span>{item.icon}</span>
+    <span>{item.label}</span>
+  </NavLink>
+))}
 
       {/* Sidebar bottom user information */}
       <div className={styles.sidebarFooter}>

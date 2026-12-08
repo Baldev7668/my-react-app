@@ -18,9 +18,9 @@ export const loginUser = async (credentials) => {
 
     user: {
       id: 1,
-      name: "Admin User",
+      name: "Shivam",
       email: demoEmail,
-      role: "Admin",
+      role: "Admin", // Role ko "admin" ya "user" set karo
     },
 
     // Ye sirf demo token hai, real authentication token nahi

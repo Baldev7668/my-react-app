@@ -14,6 +14,13 @@ import {
 
 import useApi from "../../../hooks/useApi";
 
+import { useAuth } from "../../../context/AuthContext";
+
+import {
+  PERMISSIONS,
+  hasPermission,
+} from "../../../constants/permissions";
+
 
 function Users() {
 
@@ -35,6 +42,14 @@ function Users() {
 
   // Form validation errors
   const [errors, setErrors] = useState({});
+
+
+  const { user } = useAuth();
+
+// Check karo user kya-kya kar sakta hai
+const canCreateUser = hasPermission(user, PERMISSIONS.USERS_CREATE);
+const canEditUser = hasPermission(user, PERMISSIONS.USERS_EDIT);
+const canDeleteUser = hasPermission(user, PERMISSIONS.USERS_DELETE);
 
 
   // GET API ke liye Custom Hook
@@ -420,6 +435,8 @@ function Users() {
         </div>
 
         {/* Add User button */}
+
+        {canCreateUser && (
         <button
           className={styles.addButton}
           onClick={openModal}
@@ -427,6 +444,7 @@ function Users() {
         >
           + Add User
         </button>
+        )}
 
       </div>
 
@@ -529,6 +547,7 @@ function Users() {
                   <td>
 
                     {/* Edit button */}
+                    {canEditUser && (
                     <button
                       className={styles.editButton}
                       onClick={() => handleEdit(user)}
@@ -536,8 +555,10 @@ function Users() {
                     >
                       Edit
                     </button>
+                    )}
 
                     {/* Delete button */}
+                    {canDeleteUser && (
                     <button
                       className={styles.deleteButton}
                       onClick={() => handleDelete(user.id)}
@@ -545,6 +566,7 @@ function Users() {
                     >
                       Delete
                     </button>
+                    )}
 
                   </td>
 
